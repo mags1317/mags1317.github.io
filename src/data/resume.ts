@@ -27,7 +27,7 @@ interface Resume {
   certifications: LabeledItem[];
 }
 
-// Owner review: confirm the Tekzenit “Present” date and the current certification/course list.
+// Owner review: confirm the current certification/course list.
 export const resume = {
   "name": "Miguel Ángel García Sepúlveda",
   "email": "mags.1317@gmail.com",
@@ -94,13 +94,27 @@ export const resume = {
   ],
   "experience": [
     {
-      "role": "Lead Full Stack Developer",
-      "employer": "Tekzenit Mexico",
-      "dates": "Dec 2017 – Present",
+      "role": "Lead Software Developer",
+      "employer": "Tech Mahindra",
+      "dates": "Oct 2025 – Present",
       "highlights": [
-        "Lead a development team, delivering projects from planning through release with Scrum.",
-        "Leading release meetings, from creating/presenting the change request to executing the release plan and the backout plan if necessary and communicating the end result of each release.",
-        "Collaborate with clients to gather requirements, refine them into PBIs, and manage sprint backlogs.",
+        "Helped build two internal software products for an energy-sector client. One is live in production, and the other is nearing launch.",
+        "Contribute to application architecture and database design. Work with stakeholders to define features and turn them into backlog items, guide teammates through implementation, and build selected features directly.",
+        "Apply spec-driven development, using Microsoft Copilot to draft user stories and acceptance criteria. Use GitHub Copilot for implementation and AI assistance to create automated tests.",
+        "Stack: .NET, Azure, React, and Node.js for backend microservices."
+      ],
+      "projects": []
+    },
+    {
+      "role": "Lead Software Engineer",
+      "employer": "Tekzenit Mexico",
+      "dates": "Dec 2017 – Sep 2025",
+      "highlights": [
+        "Became Lead Software Engineer after about two years at Tekzenit and held the role for the final six years.",
+        "Led a team of two to three developers and a QA engineer, delivering projects from planning through release with Scrum.",
+        "Designed the architecture and database for Automas, a vehicle loan application platform, and led its development.",
+        "Led release meetings, presented change requests, executed release and rollback plans as needed, and communicated outcomes.",
+        "Collaborated with clients to gather requirements, refine backlog items, and manage sprint backlogs.",
         "Automated CI/CD pipelines across 10+ projects, reducing deployment time and improving release reliability.",
         "Architected and developed REST APIs in .NET, integrated with Angular frontends and third-party services.",
         "Configured and managed Azure infrastructure: Functions, APIM, App Services, Key Vault, Redis, CDN, AD B2C.",
