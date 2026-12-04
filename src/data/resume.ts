@@ -94,7 +94,7 @@ export const resume = {
   ],
   "experience": [
     {
-      "role": "Lead Software Developer",
+      "role": "Tech Lead",
       "employer": "Tech Mahindra",
       "dates": "Oct 2025 – Present",
       "highlights": [
