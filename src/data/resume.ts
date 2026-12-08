@@ -12,6 +12,7 @@ export interface Experience {
 }
 
 interface Resume {
+  homepage: { headline: string; highlights: LabeledItem[] };
   name: string;
   email: string;
   phone: string;
@@ -27,8 +28,27 @@ interface Resume {
   certifications: LabeledItem[];
 }
 
+// These facts are shared by the homepage and the experience section.
+const techMahindra = {
+  role: 'Tech Lead',
+  employer: 'Tech Mahindra',
+  headlineStack: '.NET & Azure',
+  delivery: 'Helped build two internal software products for an energy-sector client. One is live in production, and the other is nearing launch.',
+};
+const automas = {
+  name: 'Automas',
+  contribution: 'Designed the architecture and database for Automas, a vehicle loan application platform, and led its development.',
+};
+
 // Owner review: confirm the current certification/course list.
 export const resume = {
+  "homepage": {
+    "headline": `${techMahindra.role} · ${techMahindra.headlineStack}`,
+    "highlights": [
+      { "label": techMahindra.employer, "details": techMahindra.delivery },
+      { "label": automas.name, "details": automas.contribution }
+    ]
+  },
   "name": "Miguel Ángel García Sepúlveda",
   "email": "mags.1317@gmail.com",
   "phone": "+52 33 1126 8191",
@@ -94,11 +114,11 @@ export const resume = {
   ],
   "experience": [
     {
-      "role": "Tech Lead",
-      "employer": "Tech Mahindra",
+      "role": techMahindra.role,
+      "employer": techMahindra.employer,
       "dates": "Oct 2025 – Present",
       "highlights": [
-        "Helped build two internal software products for an energy-sector client. One is live in production, and the other is nearing launch.",
+        techMahindra.delivery,
         "Contribute to application architecture and database design. Work with stakeholders to define features and turn them into backlog items, guide teammates through implementation, and build selected features directly.",
         "Apply spec-driven development, using Microsoft Copilot to draft user stories and acceptance criteria. Use GitHub Copilot for implementation and AI assistance to create automated tests.",
         "Stack: .NET, Azure, React, and Node.js for backend microservices."
@@ -112,7 +132,7 @@ export const resume = {
       "highlights": [
         "Became Lead Software Engineer after about two years at Tekzenit and held the role for the final six years.",
         "Led a team of two to three developers and a QA engineer, delivering projects from planning through release with Scrum.",
-        "Designed the architecture and database for Automas, a vehicle loan application platform, and led its development.",
+        automas.contribution,
         "Led release meetings, presented change requests, executed release and rollback plans as needed, and communicated outcomes.",
         "Collaborated with clients to gather requirements, refine backlog items, and manage sprint backlogs.",
         "Automated CI/CD pipelines across 10+ projects, reducing deployment time and improving release reliability.",
