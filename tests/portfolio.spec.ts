@@ -4,17 +4,13 @@ import { resume } from '../src/data/resume';
 test('résumé and project navigation work at the root and on direct visits', async ({ page }, info) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Miguel Ángel García Sepúlveda');
-  await expect(page.getByRole('link', { name: '+52 33 1126 8191' })).toHaveAttribute('href', 'tel:+523311268191');
+  await expect(page.getByRole('link', { name: 'Contact me on LinkedIn' })).toHaveAttribute('href', resume.linkedin);
+  await expect(page.locator('a[href^="mailto:"], a[href^="tel:"]')).toHaveCount(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(await page.evaluate(() => innerWidth));
   await expect(page.getByText(resume.homepage.headline, { exact: true })).toBeInViewport();
-  const selectedWork = page.getByRole('list', { name: 'Selected work' });
-  await expect(selectedWork).toBeInViewport();
-  await expect(selectedWork.getByRole('listitem')).toHaveCount(resume.homepage.highlights.length);
-  for (const { label, details } of resume.homepage.highlights) {
-    const card = selectedWork.getByRole('listitem').filter({ hasText: label });
-    await expect(card).toContainText(details);
-    await expect(page.getByRole('article').getByText(details, { exact: true })).toBeVisible();
-  }
+  await expect(page.getByText(resume.homepage.intro, { exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Professional Summary' })).toBeHidden();
+  await expect(page.locator('ul[aria-label="Selected work"]')).toHaveCount(0);
   const experience = await page.getByRole('heading', { name: 'Professional Experience' }).boundingBox();
   const tools = await page.getByRole('heading', { name: 'Tools', exact: true }).boundingBox();
   expect(experience!.y).toBeLessThan(tools!.y);
@@ -60,7 +56,9 @@ test('print action opens the browser print dialog and dark mode prints legibly',
   await expect(page.locator('html')).toHaveAttribute('data-print-requested', 'true');
   await page.emulateMedia({ media: 'print' });
   await expect(page.getByText(resume.homepage.headline, { exact: true })).toBeHidden();
-  await expect(page.locator('ul[aria-label="Selected work"]')).toBeHidden();
+  await expect(page.getByText(resume.homepage.intro, { exact: true })).toBeHidden();
+  await expect(page.getByRole('link', { name: /linkedin\.com\/in\// })).toHaveAttribute('href', resume.linkedin);
+  await expect(page.locator('a[href^="mailto:"], a[href^="tel:"]')).toHaveCount(0);
   const experience = await page.getByRole('heading', { name: 'Professional Experience' }).boundingBox();
   const tools = await page.getByRole('heading', { name: 'Tools', exact: true }).boundingBox();
   expect(tools!.y).toBeLessThan(experience!.y);
