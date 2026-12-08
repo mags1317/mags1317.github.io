@@ -8,21 +8,34 @@ const link = 'text-blue-700 underline dark:text-blue-300';
 ---
 <SiteLayout title={`${resume.name} – Résumé`} description="Professional résumé of Miguel Ángel García Sepúlveda." printResume>
   <main id="main" class="resume mx-auto max-w-4xl px-4 py-8 sm:px-8">
-    <header class="mb-8 text-center print:mb-4">
+    <header class="intro mb-8 text-center print:mb-4">
       <h1 class="text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl dark:text-white print:text-2xl">{resume.name}</h1>
-      <div class="mt-3 flex flex-wrap justify-center gap-x-4 gap-y-1">
+      <p class="mt-2 text-lg font-semibold text-blue-800 dark:text-blue-300 print:hidden">Tech Lead · .NET &amp; Azure</p>
+      <ul aria-label="Selected work" class="mt-4 grid gap-2 text-sm sm:grid-cols-2 print:hidden">
+        <li class="rounded-lg border border-slate-200 bg-white px-4 py-3 dark:border-slate-800 dark:bg-slate-900">
+          <strong class="block text-slate-950 dark:text-white">Tech Mahindra</strong>
+          Helped build two internal products, one already in production.
+        </li>
+        <li class="rounded-lg border border-slate-200 bg-white px-4 py-3 dark:border-slate-800 dark:bg-slate-900">
+          <strong class="block text-slate-950 dark:text-white">Automas</strong>
+          Designed the architecture and database and led development.
+        </li>
+      </ul>
+      <div class="mt-3 intro-links flex flex-wrap justify-center gap-x-4 gap-y-1">
         <a class={link} href={`mailto:${resume.email}`}>{resume.email}</a>
         <a class={link} href={`tel:${resume.phone.replaceAll(' ', '')}`}>{resume.phone}</a>
       </div>
-      <div class="mt-1 flex flex-wrap justify-center gap-x-4 gap-y-1">
+      <div class="mt-1 intro-links flex flex-wrap justify-center gap-x-4 gap-y-1">
         <a class={link} href={resume.githubProfile}>GitHub</a>
         <a class={link} href={resume.github}>GitHub profile README</a>
         <a class={link} href={resume.linkedin}>LinkedIn</a>
       </div>
     </header>
     <ResumeSection title="Professional Summary"><p>{resume.summary}</p></ResumeSection>
-    <ResumeSection title="Core Competencies"><ResumeList items={resume.competencies} /></ResumeSection>
-    <ResumeSection title="Tools"><ResumeList items={resume.tools} /></ResumeSection>
+    <div class="resume-technology">
+      <ResumeSection title="Core Competencies"><ResumeList items={resume.competencies} /></ResumeSection>
+      <ResumeSection title="Tools"><ResumeList items={resume.tools} /></ResumeSection>
+    </div>
     <ResumeSection title="Professional Experience">
       <div class="space-y-6 print:space-y-3">
         {resume.experience.map((job) => (
@@ -40,8 +53,20 @@ const link = 'text-blue-700 underline dark:text-blue-300';
         ))}
       </div>
     </ResumeSection>
-    <ResumeSection title="Education"><p>{resume.education}</p></ResumeSection>
-    <ResumeSection title="Languages"><ResumeList items={resume.languages} /></ResumeSection>
-    <ResumeSection title="Certifications & Professional Development"><ResumeList items={resume.certifications} /></ResumeSection>
+    <div class="resume-details">
+      <ResumeSection title="Education"><p>{resume.education}</p></ResumeSection>
+      <ResumeSection title="Languages"><ResumeList items={resume.languages} /></ResumeSection>
+      <ResumeSection title="Certifications & Professional Development"><ResumeList items={resume.certifications} /></ResumeSection>
+    </div>
   </main>
 </SiteLayout>
+
+<style>
+  @media screen {
+    .resume { display: grid; grid-template-columns: minmax(0, 1fr); }
+    .intro { text-align: left; }
+    .intro-links { justify-content: flex-start; }
+    .resume-technology { order: 1; }
+    .resume-details { order: 2; }
+  }
+</style>
