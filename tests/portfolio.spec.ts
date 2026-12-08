@@ -5,6 +5,11 @@ test('résumé and project navigation work at the root and on direct visits', as
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Miguel Ángel García Sepúlveda');
   await expect(page.getByRole('link', { name: '+52 33 1126 8191' })).toHaveAttribute('href', 'tel:+523311268191');
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(await page.evaluate(() => innerWidth));
+  await expect(page.getByText('Tech Lead · .NET & Azure', { exact: true })).toBeInViewport();
+  await expect(page.getByRole('list', { name: 'Selected work' })).toBeInViewport();
+  const experience = await page.getByRole('heading', { name: 'Professional Experience' }).boundingBox();
+  const tools = await page.getByRole('heading', { name: 'Tools', exact: true }).boundingBox();
+  expect(experience!.y).toBeLessThan(tools!.y);
   await page.screenshot({ path: info.outputPath('resume.png'), fullPage: true });
 
   await page.getByRole('link', { name: 'Projects' }).click();
@@ -46,6 +51,11 @@ test('print action opens the browser print dialog and dark mode prints legibly',
   await page.getByRole('button', { name: 'Print / PDF' }).click();
   await expect(page.locator('html')).toHaveAttribute('data-print-requested', 'true');
   await page.emulateMedia({ media: 'print' });
+  await expect(page.getByText('Tech Lead · .NET & Azure', { exact: true })).toBeHidden();
+  await expect(page.locator('ul[aria-label="Selected work"]')).toBeHidden();
+  const experience = await page.getByRole('heading', { name: 'Professional Experience' }).boundingBox();
+  const tools = await page.getByRole('heading', { name: 'Tools', exact: true }).boundingBox();
+  expect(tools!.y).toBeLessThan(experience!.y);
   await expect(page.getByRole('navigation')).toBeHidden();
   await expect(page.getByRole('button', { name: 'Print / PDF' })).toBeHidden();
   await expect(page.getByRole('heading', { name: 'Professional Experience' })).toHaveCSS('color', 'rgb(0, 0, 0)');
