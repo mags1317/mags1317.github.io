@@ -12,10 +12,8 @@ export interface Experience {
 }
 
 interface Resume {
-  homepage: { headline: string; highlights: LabeledItem[] };
+  homepage: { headline: string; intro: string };
   name: string;
-  email: string;
-  phone: string;
   github: string;
   githubProfile: string;
   linkedin: string;
@@ -35,23 +33,14 @@ const techMahindra = {
   headlineStack: '.NET & Azure',
   delivery: 'Helped build two internal software products for an energy-sector client. One is live in production, and the other is nearing launch.',
 };
-const automas = {
-  name: 'Automas',
-  contribution: 'Designed the architecture and database for Automas, a vehicle loan application platform, and led its development.',
-};
 
 // Owner review: confirm the current certification/course list.
 export const resume = {
   "homepage": {
     "headline": `${techMahindra.role} · ${techMahindra.headlineStack}`,
-    "highlights": [
-      { "label": techMahindra.employer, "details": techMahindra.delivery },
-      { "label": automas.name, "details": automas.contribution }
-    ]
+    "intro": "I help shape and deliver internal software products. I work with stakeholders to define what gets built, contribute to architecture and data design decisions, and guide engineers through implementation."
   },
   "name": "Miguel Ángel García Sepúlveda",
-  "email": "mags.1317@gmail.com",
-  "phone": "+52 33 1126 8191",
   "github": "https://github.com/mags1317/mags1317",
   "githubProfile": "https://github.com/mags1317",
   "linkedin": "https://www.linkedin.com/in/miguel-garcia-info/",
@@ -132,7 +121,7 @@ export const resume = {
       "highlights": [
         "Became Lead Software Engineer after about two years at Tekzenit and held the role for the final six years.",
         "Led a team of two to three developers and a QA engineer, delivering projects from planning through release with Scrum.",
-        automas.contribution,
+        "Designed the architecture and database for Automas, a vehicle loan application platform, and led its development.",
         "Led release meetings, presented change requests, executed release and rollback plans as needed, and communicated outcomes.",
         "Collaborated with clients to gather requirements, refine backlog items, and manage sprint backlogs.",
         "Automated CI/CD pipelines across 10+ projects, reducing deployment time and improving release reliability.",
