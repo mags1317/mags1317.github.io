@@ -1,11 +1,43 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* Graphite & Cyan: semantic palette shared by light and dark themes. */
+:root {
+  --portfolio-bg: #f7f8f6;
+  --portfolio-surface: #ffffff;
+  --portfolio-ink: #0d141b;
+  --portfolio-muted: #52616b;
+  --portfolio-accent: #0e7490;
+  --portfolio-accent-hover: #155e75;
+  --portfolio-on-accent: #ffffff;
+  --portfolio-border: #cbd5da;
+}
+:root.dark {
+  --portfolio-bg: #0d141b;
+  --portfolio-surface: #17242d;
+  --portfolio-ink: #f7f8f6;
+  --portfolio-muted: #a5b7c2;
+  --portfolio-accent: #22d3ee;
+  --portfolio-accent-hover: #67e8f9;
+  --portfolio-on-accent: #0d141b;
+  --portfolio-border: #40515c;
+}
+@theme inline {
+  --color-canvas: var(--portfolio-bg);
+  --color-panel: var(--portfolio-surface);
+  --color-ink: var(--portfolio-ink);
+  --color-muted: var(--portfolio-muted);
+  --color-accent: var(--portfolio-accent);
+  --color-accent-hover: var(--portfolio-accent-hover);
+  --color-on-accent: var(--portfolio-on-accent);
+  --color-edge: var(--portfolio-border);
+}
+
 @layer base {
   :root { color-scheme: light; }
   :root.dark { color-scheme: dark; }
   a { text-underline-offset: 0.2em; }
-  :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+  :focus-visible { outline: 2px solid var(--portfolio-accent); outline-offset: 4px; }
 }
 
 @page { margin: 14mm; }
