@@ -48,7 +48,7 @@ export const resume = {
   "competencies": [
     {
       "label": "Backend & Architecture",
-      "details": ".NET Core, C#, ASP.NET, Web API, DDD, CQRS, SOLID Principles, XUnit (automated testing)"
+      "details": ".NET Core, C#, ASP.NET, Web API, DDD, CQRS, SOLID Principles, SignalR, event-driven development, XUnit (automated testing)"
     },
     {
       "label": "Frontend",
@@ -56,7 +56,7 @@ export const resume = {
     },
     {
       "label": "Cloud & DevOps",
-      "details": "Azure Functions, App Service, API Management, Azure Key Vault, Data Factory, Redis, CI/CD, Docker, GitHub, Azure DevOps"
+      "details": "Azure Functions, App Service, API Management, Azure Key Vault, Data Factory, Redis, Infrastructure as Code (Terraform), CI/CD, Docker, GitHub, Azure DevOps"
     },
     {
       "label": "Data & Storage",
@@ -73,6 +73,10 @@ export const resume = {
     {
       "label": "Code Quality & Observability",
       "details": "Application Insights, SonarQube, Snyk"
+    },
+    {
+      "label": "Product Analytics & Experimentation",
+      "details": "User behavior analysis, conversion optimization, A/B testing, marketing automation"
     },
     {
       "label": "Collaboration",
@@ -110,6 +114,7 @@ export const resume = {
         techMahindra.delivery,
         "Contribute to application architecture and database design. Work with stakeholders to define features and turn them into backlog items, guide teammates through implementation, and build selected features directly.",
         "Apply spec-driven development, using Microsoft Copilot to draft user stories and acceptance criteria. Use GitHub Copilot for implementation and AI assistance to create automated tests.",
+        "Implement Infrastructure as Code (IaC) using Terraform and develop real-time application updates with SignalR and event-driven development patterns.",
         "Stack: .NET, Azure, React, and Node.js for backend microservices."
       ],
       "projects": []
@@ -130,6 +135,9 @@ export const resume = {
         "Built and maintained Angular, Razor, ReactJS frontends.",
         "Implemented automated testing: XUnit for .NET APIs and Cypress for Angular frontends (Automas).",
         "Applied Application Insights, SonarQube, and Snyk for monitoring, code quality, and security.",
+        "Used product analytics across Automas and Tricolor.com to identify friction in user journeys and prioritize interactions that supported conversions.",
+        "Implemented A/B testing campaigns to support data-informed product decisions.",
+        "Supported Meta advertising campaigns by automating product catalog updates and lead-data integrations to inform campaign optimization.",
         "Developed Tricolor.Brain (n8n + Supabase), an AI-driven chat platform delivering real-time business insights."
       ],
       "projects": [
