@@ -1,13 +1,21 @@
 ---
+import ProjectFlipCard from '../../components/ProjectFlipCard.astro';
+import { frontmatter as project } from '../../content/mimusik.md';
 import SiteLayout from '../../layouts/SiteLayout.astro';
 ---
 <SiteLayout title="Projects – Miguel Ángel García Sepúlveda" description="Project case studies from Miguel Ángel García Sepúlveda.">
   <main id="main" class="mx-auto max-w-4xl px-5 py-12 sm:px-8 lg:py-20">
     <h1 class="mb-6 text-4xl font-semibold tracking-tight">Projects</h1>
-    <article class="rounded-xl border border-edge bg-panel p-6">
-      <p class="text-sm font-medium text-muted">Retired product</p>
-      <h2 class="mt-1 text-2xl font-semibold"><a href="/projects/mimusik/" class="text-accent underline hover:text-accent-hover">MiMusik</a></h2>
-      <p class="mt-2">A bilingual personalized music website with an audio player and WhatsApp-based order intake.</p>
-    </article>
+    <ProjectFlipCard
+      id={project.id}
+      title={project.title}
+      status={project.status}
+      href={project.href}
+      category={project.card.category}
+      summary={project.card.summary}
+      detailTitle={project.card.detailTitle}
+      details={project.card.details}
+      tags={project.card.tags}
+    />
   </main>
 </SiteLayout>
