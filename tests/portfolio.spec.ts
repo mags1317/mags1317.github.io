@@ -23,7 +23,7 @@ test('résumé and project navigation work at the root and on direct visits', as
   await page.getByRole('link', { name: 'Selected projects', exact: true }).click();
   await expect(page).toHaveURL('/projects/');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Projects');
-  await page.getByRole('link', { name: 'MiMusik' }).click();
+  await page.getByRole('link', { name: 'Read the case study: MiMusik' }).click();
   await expect(page).toHaveURL('/projects/mimusik/');
 
   for (const path of ['/projects/', '/projects/mimusik/']) {
@@ -100,6 +100,42 @@ test('static résumé remains readable and demo stays disabled without JavaScrip
     await page.goto('/projects/mimusik/');
     await expect(page.getByText('The preview requires JavaScript.')).toBeVisible();
     await expect(page.getByRole('button', { name: 'Preview request' })).toBeDisabled();
+  } finally {
+    await page.close();
+  }
+});
+
+test('project card flips accessibly and emits local events', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/projects/');
+  const card = page.getByRole('article', { name: 'MiMusik' });
+  const button = card.getByRole('button', { name: 'Discover the story' });
+  await expect(button).toHaveAttribute('aria-expanded', 'false');
+  await card.evaluate((el) => {
+    el.addEventListener('project_card_flip', (event) => {
+      el.setAttribute('data-test-event', JSON.stringify((event as CustomEvent).detail));
+    });
+  });
+  await button.focus();
+  await page.keyboard.press('Enter');
+  await expect(card.getByRole('button', { name: 'Back to overview' })).toHaveAttribute('aria-expanded', 'true');
+  await expect(card.getByText('From idea to market.')).toBeVisible();
+  await expect(card).toHaveAttribute('data-test-event', '{"project_id":"mimusik","flipped":true}');
+  await expect(card.getByRole('link', { name: 'Read the case study: MiMusik' })).toBeVisible();
+  await page.keyboard.press('Space');
+  await expect(button).toHaveAttribute('aria-expanded', 'false');
+  await expect(card.getByRole('heading', { name: 'MiMusik' })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(await page.evaluate(() => innerWidth));
+});
+
+test('project card content and case study remain available without JavaScript', async ({ browser, baseURL }) => {
+  const page = await browser.newPage({ javaScriptEnabled: false, baseURL });
+  try {
+    await page.goto('/projects/');
+    await expect(page.getByText('From idea to market.')).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Discover the story' })).toHaveCount(0);
+    await page.getByRole('link', { name: 'Read the case study: MiMusik' }).click();
+    await expect(page).toHaveURL('/projects/mimusik/');
   } finally {
     await page.close();
   }
