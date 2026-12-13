@@ -12,7 +12,7 @@ interface Props {
 }
 const { id, title, category, status, summary, detailTitle, details, tags, href } = Astro.props;
 ---
-<article class="project-card" data-project-card data-project-id={id} aria-labelledby={id + '-title'}>
+<article class="project-card" data-project-card data-project-id={id} aria-label={title}>
   <div class="scene">
     <div class="faces">
       <div class="face front">
@@ -36,7 +36,7 @@ const { id, title, category, status, summary, detailTitle, details, tags, href }
   </div>
   <div class="actions">
     <button type="button" class="flip-button" aria-controls={id + '-details'} aria-expanded="false" hidden>Discover the story <span aria-hidden="true">↻</span></button>
-    <a href={href} class="case-link" data-case-link>Read the case study <span aria-hidden="true">↗</span></a>
+    <a href={href} class="case-link" data-case-link aria-label={'Read the case study: ' + title}>Read the case study <span aria-hidden="true">↗</span></a>
   </div>
 </article>
 <script>
@@ -53,7 +53,7 @@ const { id, title, category, status, summary, detailTitle, details, tags, href }
       front.setAttribute('aria-hidden', String(flipped));
       back.setAttribute('aria-hidden', String(!flipped));
       button.setAttribute('aria-expanded', String(flipped));
-      button.textContent = flipped ? 'Back to overview ↻' : 'Discover the story ↻';
+      button.textContent = flipped ? 'Back to overview' : 'Discover the story';
     };
     card.dataset.enhanced = 'true';
     setFlipped(false);
