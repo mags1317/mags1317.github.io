@@ -7,20 +7,26 @@ import { resume } from '../data/resume';
 const link = 'text-accent underline hover:text-accent-hover';
 ---
 <SiteLayout title={`${resume.name} – Résumé`} description="Professional résumé of Miguel Ángel García Sepúlveda." printResume>
-  <main id="main" class="resume mx-auto max-w-4xl px-5 py-12 sm:px-8 lg:py-20 print:py-0">
-    <header class="intro mb-14 text-center sm:mb-20 print:mb-4">
-      <h1 class="text-3xl font-semibold tracking-tight text-ink sm:text-4xl print:text-2xl">{resume.name}</h1>
-      <p class="mt-2 text-lg font-semibold text-accent print:hidden">{resume.homepage.headline}</p>
-      <p class="mt-3 max-w-2xl print:hidden">{resume.homepage.intro}</p>
-      <div class="intro-links mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 print:mt-2">
+  <main id="main" class="resume mx-auto max-w-6xl px-5 sm:px-8 lg:px-12 print:py-0">
+    <header class="intro print:mb-4">
+      <h1 class="text-sm font-medium tracking-wide text-accent print:text-2xl">{resume.name}</h1>
+      <p class="editorial-title print:hidden">{resume.homepage.tagline}</p>
+      <p class="mt-4 text-lg font-medium text-ink print:hidden">{resume.homepage.headline}</p>
+      <p class="mt-3 max-w-xl text-muted print:hidden">{resume.homepage.intro}</p>
+      <div class="intro-links mt-8 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 print:mt-2">
         <a href={resume.linkedin} class="rounded-lg bg-accent px-4 py-2 font-semibold text-on-accent hover:bg-accent-hover print:rounded-none print:bg-transparent print:p-0 print:font-normal print:underline">
-          <span class="print:hidden">Contact me on LinkedIn</span>
+          <span class="print:hidden">LinkedIn</span>
           <span class="hidden print:inline">{resume.linkedin.replace(/^https:\/\/(www\.)?/, '').replace(/\/$/, '')}</span>
         </a>
         <a class={link} href={resume.githubProfile}>GitHub</a>
         <a class={link} href={resume.github}>GitHub profile README</a>
       </div>
+      <div class="mt-10 flex flex-wrap gap-x-8 gap-y-4 print:hidden">
+        <a href="#experience" class="font-semibold text-accent hover:underline">Explore experience <span aria-hidden="true">↓</span></a>
+        <a href="/projects/" class="font-semibold text-accent hover:underline">Selected projects <span aria-hidden="true">↗</span></a>
+      </div>
     </header>
+    <div class="resume-content">
     <div class="hidden print:block">
       <ResumeSection title="Professional Summary"><p>{resume.summary}</p></ResumeSection>
     </div>
@@ -28,6 +34,7 @@ const link = 'text-accent underline hover:text-accent-hover';
       <ResumeSection title="Core Competencies"><ResumeList items={resume.competencies} /></ResumeSection>
       <ResumeSection title="Tools"><ResumeList items={resume.tools} /></ResumeSection>
     </div>
+    <div id="experience" class="experience-anchor">
     <ResumeSection title="Professional Experience">
       <div class="space-y-6 print:space-y-3">
         {resume.experience.map((job) => (
@@ -45,20 +52,43 @@ const link = 'text-accent underline hover:text-accent-hover';
         ))}
       </div>
     </ResumeSection>
+    </div>
     <div class="resume-details">
       <ResumeSection title="Education"><p>{resume.education}</p></ResumeSection>
       <ResumeSection title="Languages"><ResumeList items={resume.languages} /></ResumeSection>
       <ResumeSection title="Certifications & Professional Development"><ResumeList items={resume.certifications} /></ResumeSection>
+    </div>
     </div>
   </main>
 </SiteLayout>
 
 <style>
   @media screen {
-    .resume { display: grid; grid-template-columns: minmax(0, 1fr); }
-    .intro { text-align: left; }
+    .intro {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      padding-block: clamp(3rem, 10vh, 8rem);
+      min-height: 70svh;
+      text-align: left;
+    }
+    .editorial-title {
+      max-width: 13ch;
+      margin-top: 1.5rem;
+      font-size: clamp(2.75rem, 7vw, 6rem);
+      font-weight: 600;
+      line-height: 1.04;
+      letter-spacing: -0.045em;
+      text-wrap: balance;
+    }
     .intro-links { justify-content: flex-start; }
+    .resume-content { display: grid; grid-template-columns: minmax(0, 1fr); max-width: 52rem; margin-inline: auto; padding-bottom: 4rem; }
     .resume-technology { order: 1; }
     .resume-details { order: 2; }
+    .experience-anchor { scroll-margin-top: 8rem; }
+    @media (min-width: 64rem) {
+      .intro { min-height: 82svh; padding-inline: clamp(0rem, 4vw, 4rem); }
+    }
   }
 </style>

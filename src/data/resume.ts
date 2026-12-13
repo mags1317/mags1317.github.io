@@ -12,7 +12,7 @@ export interface Experience {
 }
 
 interface Resume {
-  homepage: { headline: string; intro: string };
+  homepage: { headline: string; intro: string; tagline: string };
   name: string;
   github: string;
   githubProfile: string;
@@ -38,6 +38,7 @@ const techMahindra = {
 export const resume = {
   "homepage": {
     "headline": `${techMahindra.role} · ${techMahindra.headlineStack}`,
+    "tagline": "Engineering beyond code.",
     "intro": "I help shape and deliver internal software products. I work with stakeholders to define what gets built, contribute to architecture and data design decisions, and guide engineers through implementation."
   },
   "name": "Miguel Ángel García Sepúlveda",

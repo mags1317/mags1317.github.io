@@ -4,9 +4,10 @@ import { resume } from '../src/data/resume';
 test('résumé and project navigation work at the root and on direct visits', async ({ page }, info) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Miguel Ángel García Sepúlveda');
-  await expect(page.getByRole('link', { name: 'Contact me on LinkedIn' })).toHaveAttribute('href', resume.linkedin);
+  await expect(page.getByRole('link', { name: 'LinkedIn', exact: true })).toHaveAttribute('href', resume.linkedin);
   await expect(page.locator('a[href^="mailto:"], a[href^="tel:"]')).toHaveCount(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(await page.evaluate(() => innerWidth));
+  await expect(page.getByText(resume.homepage.tagline, { exact: true })).toBeInViewport();
   await expect(page.getByText(resume.homepage.headline, { exact: true })).toBeInViewport();
   await expect(page.getByText(resume.homepage.intro, { exact: true })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Professional Summary' })).toBeHidden();
@@ -16,7 +17,10 @@ test('résumé and project navigation work at the root and on direct visits', as
   expect(experience!.y).toBeLessThan(tools!.y);
   await page.screenshot({ path: info.outputPath('resume.png'), fullPage: true });
 
-  await page.getByRole('link', { name: 'Projects' }).click();
+  await page.getByRole('link', { name: 'Explore experience', exact: true }).click();
+  await expect(page).toHaveURL('/#experience');
+  await expect(page.getByRole('heading', { name: 'Professional Experience' })).toBeInViewport();
+  await page.getByRole('link', { name: 'Selected projects', exact: true }).click();
   await expect(page).toHaveURL('/projects/');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Projects');
   await page.getByRole('link', { name: 'MiMusik' }).click();
@@ -39,7 +43,8 @@ test('theme persists across reload and navigation', async ({ page }) => {
   await expect(page.locator('html')).toHaveClass('dark');
   await page.reload();
   await expect(theme).toHaveAttribute('aria-pressed', 'true');
-  await page.getByRole('link', { name: 'Projects' }).click();
+  await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Projects', exact: true }).click();
+  await expect(page).toHaveURL('/projects/');
   await expect(page.locator('html')).toHaveClass('dark');
   await theme.click();
   await page.reload();
@@ -55,6 +60,7 @@ test('print action opens the browser print dialog and dark mode prints legibly',
   await page.getByRole('button', { name: 'Print / PDF' }).click();
   await expect(page.locator('html')).toHaveAttribute('data-print-requested', 'true');
   await page.emulateMedia({ media: 'print' });
+  await expect(page.getByText(resume.homepage.tagline, { exact: true })).toBeHidden();
   await expect(page.getByText(resume.homepage.headline, { exact: true })).toBeHidden();
   await expect(page.getByText(resume.homepage.intro, { exact: true })).toBeHidden();
   await expect(page.getByRole('link', { name: /linkedin\.com\/in\// })).toHaveAttribute('href', resume.linkedin);
