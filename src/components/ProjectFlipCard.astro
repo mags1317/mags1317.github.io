@@ -1,0 +1,86 @@
+---
+interface Props {
+  id: string;
+  title: string;
+  category: string;
+  status: string;
+  summary: string;
+  detailTitle: string;
+  details: string;
+  tags: string;
+  href: string;
+}
+const { id, title, category, status, summary, detailTitle, details, tags, href } = Astro.props;
+---
+<article class="project-card" data-project-card data-project-id={id} aria-labelledby={id + '-title'}>
+  <div class="scene">
+    <div class="faces">
+      <div class="face front">
+        <p class="eyebrow">{category}</p>
+        <div>
+          <svg aria-hidden="true" width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="text-accent mb-6"><path d="M6 20v8M15 12v24M24 5v38M33 12v24M42 20v8"/></svg>
+          <h2 id={id + '-title'} class="text-4xl font-semibold tracking-tight">{title}</h2>
+          <p class="mt-3 text-muted">{summary}</p>
+          <p class="mt-4 text-sm text-muted">{status}</p>
+        </div>
+      </div>
+      <div class="face back" id={id + '-details'}>
+        <p class="eyebrow">Behind the product</p>
+        <div>
+          <p class="text-2xl font-semibold">{detailTitle}</p>
+          <p class="mt-4 text-muted">{details}</p>
+          <p class="mt-6 text-sm text-muted">{tags}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="actions">
+    <button type="button" class="flip-button" aria-controls={id + '-details'} aria-expanded="false" hidden>Discover the story <span aria-hidden="true">↻</span></button>
+    <a href={href} class="case-link" data-case-link>Read the case study <span aria-hidden="true">↗</span></a>
+  </div>
+</article>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-project-card]').forEach((card) => {
+    const button = card.querySelector<HTMLButtonElement>('.flip-button');
+    const front = card.querySelector<HTMLElement>('.front');
+    const back = card.querySelector<HTMLElement>('.back');
+    if (!button || !front || !back) return;
+    const announce = (name: string, detail: Record<string, string | boolean>) => {
+      card.dispatchEvent(new CustomEvent(name, { bubbles: true, detail: { project_id: card.dataset.projectId, ...detail } }));
+    };
+    const setFlipped = (flipped: boolean) => {
+      card.dataset.flipped = String(flipped);
+      front.setAttribute('aria-hidden', String(flipped));
+      back.setAttribute('aria-hidden', String(!flipped));
+      button.setAttribute('aria-expanded', String(flipped));
+      button.textContent = flipped ? 'Back to overview ↻' : 'Discover the story ↻';
+    };
+    card.dataset.enhanced = 'true';
+    setFlipped(false);
+    button.hidden = false;
+    button.addEventListener('click', () => {
+      const flipped = card.dataset.flipped !== 'true';
+      setFlipped(flipped);
+      announce('project_card_flip', { flipped });
+    });
+    card.querySelector('[data-case-link]')?.addEventListener('click', () => announce('case_study_open', {}));
+  });
+</script>
+<style>
+  .project-card { max-width: 34rem; border: 1px solid var(--portfolio-border); border-radius: 1rem; background: var(--portfolio-surface); }
+  .face { padding: clamp(1.5rem, 5vw, 3rem); display: flex; flex-direction: column; justify-content: space-between; gap: 2.5rem; overflow-wrap: anywhere; }
+  .eyebrow { color: var(--portfolio-accent); font-size: .75rem; text-transform: uppercase; letter-spacing: .12em; font-weight: 600; }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.25rem clamp(1.5rem, 5vw, 3rem); border-top: 1px solid var(--portfolio-border); }
+  .flip-button, .case-link { color: var(--portfolio-accent); font-weight: 600; text-align: left; min-height: 44px; align-content: center; }
+  .flip-button { cursor: pointer; }
+  .case-link { text-decoration: underline; }
+  [data-enhanced] .scene { perspective: 1400px; }
+  [data-enhanced] .faces { display: grid; transform-style: preserve-3d; transition: transform 550ms ease; }
+  [data-enhanced] .face { grid-area: 1 / 1; backface-visibility: hidden; min-width: 0; min-height: 19rem; }
+  [data-enhanced] .back { transform: rotateY(180deg); }
+  [data-flipped="true"] .faces { transform: rotateY(180deg); }
+  @media (prefers-reduced-motion: reduce) {
+    [data-enhanced] .faces, [data-enhanced] .back, [data-flipped="true"] .faces { transform: none; transition: none; }
+    [data-enhanced] .face[aria-hidden="true"] { visibility: hidden; }
+  }
+</style>
