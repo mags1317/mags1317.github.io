@@ -1,0 +1,7 @@
+---
+import CaseStudyLayout from '../../../layouts/CaseStudyLayout.astro';
+import { Content, frontmatter as project } from '../../../content/computer-vision.md';
+---
+<CaseStudyLayout project={{ title: project.title, status: project.status, caseStudyDescription: project.caseStudyDescription, publicUrl: project.publicUrl }}>
+  <Content />
+</CaseStudyLayout>

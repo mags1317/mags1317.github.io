@@ -1,9 +1,10 @@
 ---
 id: mimusik
 title: MiMusik
-status: Retired product
+status: Active product
 href: /projects/mimusik/
-caseStudyDescription: 'Case study of MiMusik, a retired personalized music product.'
+publicUrl: https://mi-musik.pages.dev/
+caseStudyDescription: 'Case study of MiMusik, an active personalized music product.'
 card:
   category: Product engineering
   summary: Personalized music. Real customers.
@@ -12,12 +13,12 @@ card:
   tags: Product development · AI · Customer experience
 ---
 
-MiMusik was a product for requesting personalized music. Its bilingual interface used React 18, Vite and Tailwind CSS. Visitors could listen to examples with an audio player and start an order conversation through WhatsApp.
+MiMusik is a product for requesting personalized music. Its bilingual interface uses React, Vite and Tailwind CSS. Visitors can listen to examples and start an order conversation through WhatsApp.
 
-## How the experience worked
+## How the experience works
 
-The site brought product information and audio examples together in a bilingual interface. WhatsApp handled order intake through a conversation. The browser demo below illustrates the kind of information a request could contain.
+The site brings product information and audio examples together in a bilingual interface. WhatsApp handles order intake through a conversation. The browser demo below illustrates the kind of information a request can contain.
 
 ## Media
 
-Audio examples and product imagery are omitted pending owner approval.
+Listen to examples on the public product site. This portfolio does not reproduce customer audio or private product assets.

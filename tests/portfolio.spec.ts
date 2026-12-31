@@ -9,8 +9,12 @@ test('résumé and project navigation work at the root and on direct visits', as
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(await page.evaluate(() => innerWidth));
   await expect(page.getByText(resume.homepage.tagline, { exact: true })).toBeInViewport();
   await expect(page.getByText(resume.homepage.headline, { exact: true })).toBeInViewport();
-  await expect(page.getByText(resume.homepage.intro, { exact: true })).toBeVisible();
+  await expect(page.locator('main header').getByText(resume.homepage.intro, { exact: true })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Professional Summary' })).toBeHidden();
+  await expect(page.getByText('AI-Assisted Software Engineering & Automation', { exact: false })).toBeVisible();
+  await expect(page.getByText('MCP Server (September 2025)', { exact: false })).toBeVisible();
+  await expect(page.getByText('Programming Foundations', { exact: false })).toHaveCount(0);
+  await expect(page.getByText('Intro to Visual Studio Code', { exact: false })).toHaveCount(0);
   await expect(page.locator('ul[aria-label="Selected work"]')).toHaveCount(0);
   const experience = await page.getByRole('heading', { name: 'Professional Experience' }).boundingBox();
   const tools = await page.getByRole('heading', { name: 'Tools', exact: true }).boundingBox();
@@ -29,7 +33,8 @@ test('résumé and project navigation work at the root and on direct visits', as
   for (const path of ['/projects/', '/projects/mimusik/']) {
     expect((await page.goto(path))?.status()).toBe(200);
   }
-  await expect(page.getByText('Retired product')).toBeVisible();
+  await expect(page.getByText('Active product')).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Visit MiMusik' })).toHaveAttribute('href', 'https://mi-musik.pages.dev/');
   await expect(page.locator('a[href*="whatsapp"], a[href*="wa.me"], audio')).toHaveCount(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(await page.evaluate(() => innerWidth));
   await page.screenshot({ path: info.outputPath('mimusik.png'), fullPage: true });
@@ -62,7 +67,7 @@ test('print action opens the browser print dialog and dark mode prints legibly',
   await page.emulateMedia({ media: 'print' });
   await expect(page.getByText(resume.homepage.tagline, { exact: true })).toBeHidden();
   await expect(page.getByText(resume.homepage.headline, { exact: true })).toBeHidden();
-  await expect(page.getByText(resume.homepage.intro, { exact: true })).toBeHidden();
+  await expect(page.locator('main header').getByText(resume.homepage.intro, { exact: true })).toBeHidden();
   await expect(page.getByRole('link', { name: /linkedin\.com\/in\// })).toHaveAttribute('href', resume.linkedin);
   await expect(page.locator('a[href^="mailto:"], a[href^="tel:"]')).toHaveCount(0);
   const experience = await page.getByRole('heading', { name: 'Professional Experience' }).boundingBox();
@@ -71,6 +76,7 @@ test('print action opens the browser print dialog and dark mode prints legibly',
   await expect(page.getByRole('navigation')).toBeHidden();
   await expect(page.getByRole('button', { name: 'Print / PDF' })).toBeHidden();
   await expect(page.getByRole('heading', { name: 'Professional Experience' })).toHaveCSS('color', 'rgb(0, 0, 0)');
+  await expect(page.getByRole('heading', { name: 'Professional Summary' })).toBeVisible();
   for (const section of await page.locator('main section').all()) {
     await expect(section).toBeVisible();
   }
@@ -138,5 +144,28 @@ test('project card content and case study remain available without JavaScript', 
     await expect(page).toHaveURL('/projects/mimusik/');
   } finally {
     await page.close();
+  }
+});
+
+
+test('project index exposes all three case studies and the active product link', async ({ page }) => {
+  await page.goto('/projects/');
+  await expect(page.locator('[data-project-card]')).toHaveCount(3);
+  await expect(page.getByRole('link', { name: 'Visit MiMusik' })).toHaveAttribute('href', 'https://mi-musik.pages.dev/');
+  await expect(page.getByRole('article', { name: 'Tarifa Abierta' }).getByText('In development')).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(await page.evaluate(() => innerWidth));
+  await page.getByRole('link', { name: 'Read the case study: AI-Assisted Computer Vision Annotation Platform' }).click();
+  await expect(page).toHaveURL('/projects/computer-vision/');
+  await expect(page.getByRole('heading', { name: 'Architectural contributions' })).toBeVisible();
+  await expect(page.getByText('Decisions I owned:', { exact: false })).toBeVisible();
+  await expect(page.getByText('Collaborative decisions:', { exact: false })).toBeVisible();
+  await expect(page.getByText('Existing enterprise standards:', { exact: false })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(await page.evaluate(() => innerWidth));
+  await page.getByRole('link', { name: 'All projects' }).click();
+  await page.getByRole('link', { name: 'Read the case study: Tarifa Abierta' }).click();
+  await expect(page).toHaveURL('/projects/tarifa-abierta/');
+  await expect(page.getByRole('heading', { name: 'Project principles' })).toBeVisible();
+  for (const principle of ['Lawful data access', 'Privacy by design', 'Financial sustainability', 'Transparency and reproducibility', 'Provider-independent architecture']) {
+    await expect(page.getByText(principle, { exact: true })).toBeVisible();
   }
 });
