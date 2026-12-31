@@ -1,6 +1,6 @@
 # Engineering portfolio
 
-The résumé is the homepage. The project index and retired MiMusik case study are at `/projects/` and `/projects/mimusik/`.
+The résumé is the homepage. The project index at `/projects/` links to the Computer Vision, MiMusik (active product), and Tarifa Abierta (in development) case studies.
 
 ## Development
 
@@ -11,13 +11,11 @@ npm ci
 npm run dev
 ```
 
-Edit résumé content in `src/data/resume.ts` and case study prose in `src/content/mimusik.md`. The theme preference is stored in the current browser. Use **Print / PDF** and the browser's **Save as PDF** option to export the résumé.
+Edit résumé content in `src/data/resume.ts` and case study prose in `src/content/`. The theme preference is stored in the current browser. Use **Print / PDF** and the browser's **Save as PDF** option to export the résumé.
 
 ### Owner review
 
-- Confirm whether the Tekzenit Mexico role still uses “Dec 2017 – Present.”
-- Verify the SoloLearn and Microsoft Learn entries, including which should be listed as certifications or training.
-- The MiMusik media section is a placeholder pending explicit approval. The local demo uses preset fictional choices.
+- MiMusik links to its public site; private media must not be added without approval. The local demo uses preset fictional choices.
 
 ## Verification
 
@@ -38,7 +36,7 @@ After approval, the owner can coordinate the merge and the Pages cutover. This m
 1. In **Settings → Pages → Build and deployment**, change **Source** from **Deploy from a branch** to **GitHub Actions**.
 2. Merge the reviewed migration into `master`. Verify **Portfolio checks** on that revision.
 3. From the **Publish portfolio to GitHub Pages** workflow, select `master` and use **Run workflow**. The build and deploy jobs both check the ref, and only the deploy job receives publishing permissions.
-4. Check `https://mags1317.github.io/` and both project URLs directly after the deployment completes.
+4. Check `https://mags1317.github.io/` and all three project case study URLs directly after the deployment completes.
 
 ### Rollback
 

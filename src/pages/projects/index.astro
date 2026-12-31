@@ -1,21 +1,30 @@
 ---
 import ProjectFlipCard from '../../components/ProjectFlipCard.astro';
-import { frontmatter as project } from '../../content/mimusik.md';
+import { frontmatter as mimusik } from '../../content/mimusik.md';
+import { frontmatter as computerVision } from '../../content/computer-vision.md';
+import { frontmatter as tarifaAbierta } from '../../content/tarifa-abierta.md';
 import SiteLayout from '../../layouts/SiteLayout.astro';
+
+const projects = [computerVision, mimusik, tarifaAbierta];
 ---
 <SiteLayout title="Projects – Miguel Ángel García Sepúlveda" description="Project case studies from Miguel Ángel García Sepúlveda.">
-  <main id="main" class="mx-auto max-w-4xl px-5 py-12 sm:px-8 lg:py-20">
+  <main id="main" class="mx-auto max-w-6xl px-5 py-12 sm:px-8 lg:py-20">
     <h1 class="mb-6 text-4xl font-semibold tracking-tight">Projects</h1>
-    <ProjectFlipCard
-      id={project.id}
-      title={project.title}
-      status={project.status}
-      href={project.href}
-      category={project.card.category}
-      summary={project.card.summary}
-      detailTitle={project.card.detailTitle}
-      details={project.card.details}
-      tags={project.card.tags}
-    />
+    <div class="grid gap-6 md:grid-cols-2">
+      {projects.map(project => (
+        <ProjectFlipCard
+          id={project.id}
+          title={project.title}
+          status={project.status}
+          href={project.href}
+          publicUrl={project.publicUrl}
+          category={project.card.category}
+          summary={project.card.summary}
+          detailTitle={project.card.detailTitle}
+          details={project.card.details}
+          tags={project.card.tags}
+        />
+      ))}
+    </div>
   </main>
 </SiteLayout>

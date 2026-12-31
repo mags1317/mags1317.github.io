@@ -34,18 +34,18 @@ const techMahindra = {
   delivery: 'Helped build two internal software products for an energy-sector client. One is live in production, and the other is nearing launch.',
 };
 
-// Owner review: confirm the current certification/course list.
+const professionalSummary = "Technical Lead with over 10 years of software engineering experience, combining hands-on development, solution architecture, and technical leadership. I translate business needs into practical engineering solutions, guide teams through delivery, and design cloud-native applications with a focus on simplicity, maintainability, and business value.";
 export const resume = {
   "homepage": {
     "headline": `${techMahindra.role} · ${techMahindra.headlineStack}`,
     "tagline": "Engineering beyond code.",
-    "intro": "I help shape and deliver internal software products. I work with stakeholders to define what gets built, contribute to architecture and data design decisions, and guide engineers through implementation."
+    "intro": professionalSummary
   },
   "name": "Miguel Ángel García Sepúlveda",
   "github": "https://github.com/mags1317/mags1317",
   "githubProfile": "https://github.com/mags1317",
   "linkedin": "https://www.linkedin.com/in/miguel-garcia-info/",
-  "summary": "Lead Full Stack Developer with 10+ years of experience designing and delivering scalable, secure, and AI-driven web applications. Expert in .NET, Angular, React, cloud-native development, and workflow automation. Proven ability to automate processes, mentor teams, and deliver measurable business impact through technology.",
+  "summary": professionalSummary,
   "competencies": [
     {
       "label": "Backend & Architecture",
@@ -64,8 +64,8 @@ export const resume = {
       "details": "MS SQL Server, MySQL, PostgreSQL, Entity Framework, Dapper, LINQ"
     },
     {
-      "label": "AI & Automation",
-      "details": "n8n, Supabase, AI-driven chatbots, Workflow Automation"
+      "label": "AI-Assisted Software Engineering & Automation",
+      "details": "GitHub Copilot, Spec-Driven Development, AI-assisted automated testing, LLM integration, n8n, Supabase, Workflow Automation"
     },
     {
       "label": "Security & Governance",
@@ -118,7 +118,9 @@ export const resume = {
         "Implement Infrastructure as Code (IaC) using Terraform and develop real-time application updates with SignalR and event-driven development patterns.",
         "Stack: .NET, Azure, React, and Node.js for backend microservices."
       ],
-      "projects": []
+      "projects": [
+        "AI-Assisted Computer Vision Annotation Platform – Event-driven image processing, human-in-the-loop annotation workflows, proactive thumbnail generation, and real-time synchronization."
+      ]
     },
     {
       "role": "Lead Software Engineer",
@@ -182,12 +184,16 @@ export const resume = {
   ],
   "certifications": [
     {
+      "label": "DeepLearning.AI",
+      "details": "MCP Server (September 2025)"
+    },
+    {
       "label": "SoloLearn",
-      "details": "Programming Foundations (C#, C++, Java, Python, PHP, JavaScript, SQL, HTML, CSS, jQuery); AI & Data (Generative AI, Data Analytics, Prompt Engineering); Social Media Marketing"
+      "details": "AI & Data (Generative AI, Data Analytics, Prompt Engineering); Social Media Marketing"
     },
     {
       "label": "Microsoft Learn",
-      "details": "AI Fundamentals, GitHub Copilot, Tailoring Trainings with AI, Intro to Visual Studio Code"
+      "details": "AI Fundamentals, GitHub Copilot, Tailoring Trainings with AI"
     }
   ]
 } satisfies Resume;
