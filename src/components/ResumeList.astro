@@ -1,9 +1,9 @@
 ---
-interface Props { items: (string | { label: string; details: string })[] }
+interface Props { items: (string | { label: string; details: string; href?: string })[] }
 const { items } = Astro.props;
 ---
 <ul class="list-disc space-y-1 pl-5">
   {items.map((item) => (
-    <li>{typeof item === 'string' ? item : <><strong>{item.label}:</strong> {item.details}</>}</li>
+    <li>{typeof item === 'string' ? item : <><strong>{item.href ? <><a href={item.href} class="text-accent underline hover:text-accent-hover print:hidden">{item.label}</a><a href={new URL(item.href, Astro.site)} class="hidden print:inline print:underline">{item.label}</a></> : item.label}:</strong> {item.details}</>}</li>
   ))}
 </ul>

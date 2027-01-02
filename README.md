@@ -11,7 +11,7 @@ npm ci
 npm run dev
 ```
 
-Edit résumé content in `src/data/resume.ts` and case study prose in `src/content/`. The theme preference is stored in the current browser. Use **Print / PDF** and the browser's **Save as PDF** option to export the résumé.
+Edit résumé content in `src/data/resume.ts` and case study prose in `src/content/`. The theme preference is stored in the current browser. Use **Print / PDF** for browser printing or **Download PDF** for the generated PDF. The release workflow generates the downloadable PDF from the built résumé using Chromium; it is not separately maintained.
 
 ### Owner review
 
@@ -24,10 +24,12 @@ npm ci
 npm run check
 npm run build
 npx playwright install chromium
+# Install Poppler utilities (pdftotext and pdfinfo) on your platform.
+npm run generate:pdf
 npm test
 ```
 
-On Linux CI, install the needed browser system libraries with `npx playwright install --with-deps chromium`. Playwright serves the built `dist/`, checks desktop and mobile, and captures screenshots and a desktop print PDF in `test-results/`. CI uploads those files and the HTML report as `portfolio-browser-results`.
+On Linux CI, install the needed browser system libraries with `npx playwright install --with-deps chromium`. The PDF generator checks selectable text, reading order, and page count. Playwright serves the built `dist/`, checks desktop and mobile, and captures screenshots and a desktop print PDF in `test-results/`. CI uploads those files and the HTML report as `portfolio-browser-results`.
 
 ## GitHub Pages release
 

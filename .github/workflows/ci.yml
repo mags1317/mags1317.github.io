@@ -24,6 +24,8 @@ jobs:
       - run: npm run check
       - run: npm run build
       - run: npx playwright install --with-deps chromium
+      - run: sudo apt-get update && sudo apt-get install -y poppler-utils
+      - run: npm run generate:pdf
       - run: npm test
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         if: always()
@@ -32,4 +34,5 @@ jobs:
           path: |
             playwright-report/
             test-results/
+            dist/resume.pdf
           if-no-files-found: ignore

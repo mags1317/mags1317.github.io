@@ -34,6 +34,14 @@ The application needed to let users review incoming images, request annotations 
 
 **Existing enterprise standards:** identity, role-based authorization and network security. The solution was implemented within these standards rather than claiming their design as my own.
 
+## Architectural trade-offs
+
+The following comparisons are conceptual: they explain design implications, not a claim that every alternative was formally benchmarked.
+
+- **Thumbnail generation on demand vs. during ingestion:** generating thumbnails on demand can avoid upfront processing for images that are never viewed, but can add latency on a user's first request. Proactive generation shifts processing earlier and requires storage for derived images, while making smaller assets available for the gallery's initial load.
+- **Polling vs. real-time notifications:** polling offers a simple request/response model but introduces a freshness interval and repeated requests. SignalR can push state changes to connected clients, at the cost of managing connections and accounting for reconnection and state reconciliation.
+- **Automated acceptance vs. human review:** automated acceptance can reduce review effort, but incorrect suggestions may propagate. Human validation adds review work while giving users control over acceptance, rejection and manual corrections.
+
 ## Scope of this case study
 
 This is a conceptual description. Client and internal application names, corporate diagrams, customer data, image samples, infrastructure configurations, security details and unapproved metrics are intentionally excluded. The workflow describes design decisions, not measured performance or completed model retraining.
