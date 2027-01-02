@@ -6,7 +6,8 @@
     "check": "astro check",
     "build": "astro build",
     "preview": "astro preview",
-    "test": "playwright test"
+    "test": "playwright test",
+    "generate:pdf": "node scripts/generate-resume-pdf.mjs"
   },
   "repository": {
     "type": "git",

@@ -8,12 +8,15 @@ export interface Experience {
   employer: string;
   dates: string;
   highlights: string[];
-  projects: string[];
+  projects: (string | { label: string; details: string; href: string })[];
+  additional?: string[];
 }
 
 interface Resume {
   homepage: { headline: string; intro: string; tagline: string };
   name: string;
+  location: string;
+  highlights: { value: string; label: string }[];
   github: string;
   githubProfile: string;
   linkedin: string;
@@ -31,10 +34,10 @@ const techMahindra = {
   role: 'Tech Lead',
   employer: 'Tech Mahindra',
   headlineStack: '.NET & Azure',
-  delivery: 'Helped build two internal software products for an energy-sector client. One is live in production, and the other is nearing launch.',
+  delivery: 'Contributed to the architecture and delivery of two internal software products for an energy-sector client, with one already in production and the other nearing launch.',
 };
 
-const professionalSummary = "Technical Lead with over 10 years of software engineering experience, combining hands-on development, solution architecture, and technical leadership. I translate business needs into practical engineering solutions, guide teams through delivery, and design cloud-native applications with a focus on simplicity, maintainability, and business value.";
+const professionalSummary = "Technical Lead with 12+ years of software engineering experience, combining hands-on development, solution architecture, and technical leadership. I translate business needs into practical engineering solutions, guide teams through delivery, and design cloud-native applications with a focus on simplicity, maintainability, and business value.";
 export const resume = {
   "homepage": {
     "headline": `${techMahindra.role} · ${techMahindra.headlineStack}`,
@@ -42,6 +45,12 @@ export const resume = {
     "intro": professionalSummary
   },
   "name": "Miguel Ángel García Sepúlveda",
+  "location": "Guadalajara, Mexico",
+  "highlights": [
+    { "value": "12+", "label": "Years in software engineering" },
+    { "value": "6+", "label": "Years in technical leadership" },
+    { "value": "10+", "label": "Projects with CI/CD automation" }
+  ],
   "github": "https://github.com/mags1317/mags1317",
   "githubProfile": "https://github.com/mags1317",
   "linkedin": "https://www.linkedin.com/in/miguel-garcia-info/",
@@ -113,13 +122,14 @@ export const resume = {
       "dates": "Oct 2025 – Present",
       "highlights": [
         techMahindra.delivery,
-        "Contribute to application architecture and database design. Work with stakeholders to define features and turn them into backlog items, guide teammates through implementation, and build selected features directly.",
+        "Guide teammates through delivery, collaborating with stakeholders on feature definition and backlog refinement, contributing to architecture and database design, and implementing selected features hands-on.",
+        "Designed proactive thumbnail generation and introduced real-time synchronization through SignalR for an AI-assisted image annotation platform.",
         "Apply spec-driven development, using Microsoft Copilot to draft user stories and acceptance criteria. Use GitHub Copilot for implementation and AI assistance to create automated tests.",
-        "Implement Infrastructure as Code (IaC) using Terraform and develop real-time application updates with SignalR and event-driven development patterns.",
+        "Implement Infrastructure as Code (IaC) using Terraform and event-driven development patterns.",
         "Stack: .NET, Azure, React, and Node.js for backend microservices."
       ],
       "projects": [
-        "AI-Assisted Computer Vision Annotation Platform – Event-driven image processing, human-in-the-loop annotation workflows, proactive thumbnail generation, and real-time synchronization."
+        { "label": "AI-Assisted Computer Vision Annotation Platform", "details": "Event-driven image processing and human-in-the-loop annotation workflows.", "href": "/projects/computer-vision/" }
       ]
     },
     {
@@ -127,20 +137,17 @@ export const resume = {
       "employer": "Tekzenit Mexico",
       "dates": "Dec 2017 – Sep 2025",
       "highlights": [
-        "Became Lead Software Engineer after about two years at Tekzenit and held the role for the final six years.",
-        "Led a team of two to three developers and a QA engineer, delivering projects from planning through release with Scrum.",
+        "Led a team of two to three developers and a QA engineer for the final six years, delivering software from planning through release with Scrum after progressing to Lead Software Engineer.",
         "Designed the architecture and database for Automas, a vehicle loan application platform, and led its development.",
-        "Led release meetings, presented change requests, executed release and rollback plans as needed, and communicated outcomes.",
-        "Collaborated with clients to gather requirements, refine backlog items, and manage sprint backlogs.",
         "Automated CI/CD pipelines across 10+ projects, reducing deployment time and improving release reliability.",
-        "Architected and developed REST APIs in .NET, integrated with Angular frontends and third-party services.",
-        "Configured and managed Azure infrastructure: Functions, APIM, App Services, Key Vault, Redis, CDN, AD B2C.",
-        "Built and maintained Angular, Razor, ReactJS frontends.",
-        "Implemented automated testing: XUnit for .NET APIs and Cypress for Angular frontends (Automas).",
-        "Applied Application Insights, SonarQube, and Snyk for monitoring, code quality, and security.",
-        "Used product analytics across Automas and Tricolor.com to identify friction in user journeys and prioritize interactions that supported conversions.",
-        "Implemented A/B testing campaigns to support data-informed product decisions.",
-        "Supported Meta advertising campaigns by automating product catalog updates and lead-data integrations to inform campaign optimization.",
+        "Used product analytics across Automas and Tricolor.com to identify user journey friction; implemented A/B testing to inform product decisions.",
+        "Automated product catalog updates and lead-data integrations for Meta advertising campaigns, supporting campaign optimization."
+      ],
+      "additional": [
+        "Led releases, presented change requests, executed release and rollback plans, and communicated outcomes; collaborated with clients on requirements and sprint backlogs.",
+        "Architected REST APIs in .NET and built Angular, Razor and ReactJS frontends integrated with third-party services.",
+        "Managed Azure infrastructure (Functions, APIM, App Services, Key Vault, Redis, CDN, AD B2C); implemented xUnit and Cypress tests for Automas.",
+        "Applied Application Insights, SonarQube and Snyk for monitoring, quality and security.",
         "Developed Tricolor.Brain (n8n + Supabase), an AI-driven chat platform delivering real-time business insights."
       ],
       "projects": [

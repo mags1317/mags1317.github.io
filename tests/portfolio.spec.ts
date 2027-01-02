@@ -19,6 +19,11 @@ test('résumé and project navigation work at the root and on direct visits', as
   const experience = await page.getByRole('heading', { name: 'Professional Experience' }).boundingBox();
   const tools = await page.getByRole('heading', { name: 'Tools', exact: true }).boundingBox();
   expect(experience!.y).toBeLessThan(tools!.y);
+  await expect(page.getByText(resume.location, { exact: true })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Download PDF' })).toHaveAttribute('href', '/resume.pdf');
+  expect((await page.request.get('/resume.pdf')).headers()['content-type']).toContain('application/pdf');
+  await expect(page.getByRole('link', { name: 'AI-Assisted Computer Vision Annotation Platform', exact: true })).toHaveAttribute('href', '/projects/computer-vision/');
+  expect(await page.locator('main h2').allTextContents()).toEqual(['Professional Summary', 'Professional Experience', 'Core Competencies', 'Tools', 'Education', 'Languages', 'Certifications & Professional Development']);
   await page.screenshot({ path: info.outputPath('resume.png'), fullPage: true });
 
   await page.getByRole('link', { name: 'Explore experience', exact: true }).click();
@@ -66,13 +71,14 @@ test('print action opens the browser print dialog and dark mode prints legibly',
   await expect(page.locator('html')).toHaveAttribute('data-print-requested', 'true');
   await page.emulateMedia({ media: 'print' });
   await expect(page.getByText(resume.homepage.tagline, { exact: true })).toBeHidden();
-  await expect(page.getByText(resume.homepage.headline, { exact: true })).toBeHidden();
+  await expect(page.getByText(resume.homepage.headline, { exact: true })).toBeVisible();
+  await expect(page.getByText(resume.location, { exact: true })).toBeVisible();
   await expect(page.locator('main header').getByText(resume.homepage.intro, { exact: true })).toBeHidden();
   await expect(page.getByRole('link', { name: /linkedin\.com\/in\// })).toHaveAttribute('href', resume.linkedin);
   await expect(page.locator('a[href^="mailto:"], a[href^="tel:"]')).toHaveCount(0);
   const experience = await page.getByRole('heading', { name: 'Professional Experience' }).boundingBox();
   const tools = await page.getByRole('heading', { name: 'Tools', exact: true }).boundingBox();
-  expect(tools!.y).toBeLessThan(experience!.y);
+  expect(experience!.y).toBeLessThan(tools!.y);
   await expect(page.getByRole('navigation')).toBeHidden();
   await expect(page.getByRole('button', { name: 'Print / PDF' })).toBeHidden();
   await expect(page.getByRole('heading', { name: 'Professional Experience' })).toHaveCSS('color', 'rgb(0, 0, 0)');
